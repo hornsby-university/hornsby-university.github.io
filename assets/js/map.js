@@ -1,6 +1,6 @@
-/* Hornell campus map: overview -> district -> place. Data in assets/data/map.js. Deep links: map.html#north or #north/mueller */
+/* Hornsby campus map: overview -> district -> place. Data in assets/data/map.js. Deep links: map.html#north or #north/mueller */
 (function(){
-  var M = window.HORNELL_MAP, root = document.getElementById('mapx'); if (!M || !root) return;
+  var M = window.HORNSBY_MAP, root = document.getElementById('mapx'); if (!M || !root) return;
   var IMG = 'assets/img/map/';
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var VW = 2000, VH = 1333;
@@ -39,7 +39,7 @@
     }
   }
   function renderCrumbs(){
-    var h = '<a href="#">Hornell</a>';
+    var h = '<a href="#">Hornsby</a>';
     if (cur.d) h += ' <i>›</i> <a href="#' + cur.d.id + '">' + esc(cur.d.name) + '</a>';
     if (cur.p) h += ' <i>›</i> <span>' + esc(cur.p.name) + '</span>';
     crumbs.innerHTML = h; back.hidden = !cur.d;

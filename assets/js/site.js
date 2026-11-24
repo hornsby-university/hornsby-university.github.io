@@ -1,6 +1,6 @@
-/* Hornell site: Day / After Dark switch, student directory. */
+/* Hornsby site: Day / After Dark switch, student directory. */
 (function(){
-  var KEY = 'hornell-mode';
+  var KEY = 'hornsby-mode';
   var root = document.documentElement;
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
@@ -28,8 +28,8 @@
 
   // students (bots) directory
   var grid = document.getElementById('students');
-  if (grid && window.HORNELL_STUDENTS){
-    var list = window.HORNELL_STUDENTS.filter(function(s){ return s && s.name; });
+  if (grid && window.HORNSBY_STUDENTS){
+    var list = window.HORNSBY_STUDENTS.filter(function(s){ return s && s.name; });
     var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
     if (list.length){
       document.getElementById('students-empty').hidden = true;
@@ -49,7 +49,7 @@
 
 /* glossary: underline the first mention of each term on the page; hover or tap for the definition */
 (function(){
-  var G = window.HORNELL_GLOSSARY; if (!G || !document.querySelector('main')) return;
+  var G = window.HORNSBY_GLOSSARY; if (!G || !document.querySelector('main')) return;
   var root = document.documentElement;
   function night(){ var t=root.getAttribute('data-theme'); if(t) return t==='dark'; return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
   var items = [];

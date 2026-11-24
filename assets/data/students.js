@@ -1,16 +1,36 @@
-/* Боты вселенной Hornell. Чтобы добавить бота, скопируй пример ниже,
+/* Боты вселенной Hornsby. Чтобы добавить бота, скопируй пример ниже,
    раскомментируй и заполни. Порядок в списке = порядок на странице.
    image: ссылка на арт (можно с медиатеки JAI: https://ella.janitorai.com/media-approved/....webp)
    url:   ссылка на бота на JanitorAI */
-window.HORNELL_STUDENTS = [
-  // {
-  //   name:  "Full Name",
-  //   year:  "Junior",
-  //   major: "Nursing",
-  //   title: "Bot title as on JanitorAI",
-  //   blurb: "One or two lines: the hook of the bot.",
-  //   where: "Hews Hall · Women's rugby",
-  //   image: "https://ella.janitorai.com/media-approved/XXXX.webp",
-  //   url:   "https://janitorai.com/characters/XXXX"
-  // },
+window.HORNSBY_STUDENTS = [
+  {
+    name:  "Blair Lindholm",
+    year:  "Junior",
+    major: "Finance · Fuchs School",
+    title: "\"Fuck you. Lock the door.\" Your biggest campus rival is your hate-fuck fwb",
+    blurb: "In public, the Ice Queen of Student Council tries to crush you in every room. After hours behind a locked office door, she can't keep her hands off you.",
+    where: "Fuchs School · Student Council",
+    image: "https://ella.janitorai.com/bot-avatars/VOWPcIgNVr6ubwP-HXBbQ.webp",
+    url:   "https://janitorai.com/characters/076334a2-9d3c-4f59-97ca-0aad2e747a18"
+  },
+  {
+    name:  "Holly Becker",
+    year:  "Freshman",
+    major: "Plant Sciences",
+    title: "The Shy Girl Across the Hall",
+    blurb: "Your new flatmate on Brewer Street keeps cracking her bedroom door 'for the cats' whenever you come home, and turns bright red the second you actually step inside.",
+    where: "Brewer Street · Teaching Greenhouse",
+    image: "https://ella.janitorai.com/bot-avatars/FAam42CxDHPdvXKsr9GOP.webp",
+    url:   "https://janitorai.com/characters/bf9f75d8-e06c-459c-8f62-9c0e5fe99197"
+  },
+  {
+    name:  "Addison \"Addie\" Price",
+    year:  "Freshman",
+    major: "Undeclared",
+    title: "Can I Sleep in Your Bed?",
+    blurb: "Your Texas-born stepsister steals your shirts, leaves pink scrunchies in your room, and only uses thunderstorms as an excuse to ask if she can stay in your bed.",
+    where: "Hornsby town · Morning Wood Café",
+    image: "https://ella.janitorai.com/media-approved/MqdlpEpIV7e5ynfsST1_z.webp",
+    url:   "https://janitorai.com/characters/103326b7-6bcd-4d7b-a361-defc2dbf3792_character-can-i-sleep-in-your-bed-stepsis-wants-to-sleep-in-your-bed-addie"
+  }
 ];

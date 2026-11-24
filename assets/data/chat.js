@@ -2,7 +2,7 @@
    Read-only on the site. Logging in sends people to the sandbox bot.
    Text tokens like :ram_cry: become custom emoji. s: = sticker (assets/img/st-XX.webp). r: = reactions. */
 window.RAMCHAT = {
-  LOGIN_URL: "https://janitorai.com/characters/777692ea-823a-4fc0-8e92-f9bdc019c92c_character-hornell-university-rpg-climb-the-horn-list-or-get-barbed-trying",
+  LOGIN_URL: "https://janitorai.com/profiles/3d930ce1-81ac-47fb-846c-ed62026fea2e",
   emoji: {ram_lol:"em-17", ram_cry:"em-18", ram_mad:"em-19", ram_blush:"em-20", horns:"em-06", goat:"em-04", goat_side:"em-03",
           bleat:"em-07", G:"em-08", candle:"em-09", devil_coffee:"em-10", climax:"em-11", horns_heart:"em-12", pearls:"em-13",
           cat:"em-14", unfiltered:"em-15", fleece:"em-16", H:"em-01", torch:"em-02", ram:"em-05"},
@@ -30,11 +30,11 @@ window.RAMCHAT = {
   },
   channels: [
     {id:"general", name:"general", topic:"Be respectful. This is an official University space.", msgs:[
-      ["osl", "Welcome to RamChat, Hornell's official student community! Please keep conversations respectful and on topic. :H:", "r::ram_lol:412 :ram_cry:233 :horns:96"],
+      ["osl", "Welcome to RamChat, Hornsby's official student community! Please keep conversations respectful and on topic. :H:", "r::ram_lol:412 :ram_cry:233 :horns:96"],
       ["frosh", "how do you get from pulaski to kessler in 10 minutes. asking for me. I'm in pulaski. I've been in pulaski since tuesday"],
       ["oz", "you don't. nobody does. third floor, the door by the vending machine, down the stairs, left at the mural. you'll come out behind fuchs. don't tell anyone", "r::horns:58"],
       ["frosh", "OZ YOU'RE A LEGEND", "r::ram_blush:12"],
-      ["gruber", "gruber prelim average was a 54"],
+      ["gruber", "gruber midterm average was a 54"],
       ["gruber", "s:09"],
       ["anon", ":candle: :candle: :candle:", "r::candle:301"],
       ["paul", "PSA: the dryer ghost is back on Hews 5. it took my boxers AND my roommate's. we know it's not a ghost"],
@@ -57,7 +57,7 @@ window.RAMCHAT = {
       ["jess", "dizzy I literally run your board", "r::ram_lol:140"],
       ["shika", "s:12", "r::goat:250 :ram_cry:12"],
       ["anon", "WHO GAVE THE GOAT A RAMCHAT ACCOUNT"],
-      ["osl", "This account is not affiliated with Hornell Athletics. Please do not feed Shika.", "r::ram_lol:301"],
+      ["osl", "This account is not affiliated with Hornsby Athletics. Please do not feed Shika.", "r::ram_lol:301"],
       ["shika", ":goat_side:"],
       ["tamsin", "anyone in the lynx den rn? need a 5th for valorant. if you play like a climax state freshman don't bother", "r::climax:9 :ram_mad:44"],
       ["climax", "hey what's everyone doing for ramsey watch? like what time do the shifts change. just curious. normal question", "r::ram_mad:180"],
@@ -66,12 +66,12 @@ window.RAMCHAT = {
       ["anon", "he used our own sticker against us"],
       ["paul", "PSA: nap girl is in the reading room. do not wake the GOAT. this is not a drill :G:", "r::G:420 :ram_blush:66"],
       ["frosh", "wait nap girl is real??"],
-      ["oz", "she's been #1 for 9 weeks and she has no idea. truly the most hornell thing that has ever happened. 2021 was close but"],
+      ["oz", "she's been #1 for 9 weeks and she has no idea. truly the most hornsby thing that has ever happened. 2021 was close but"],
       ["anon", "oz what happened in 2021"],
       ["oz", "s:20"]
     ]},
     {id:"horn-list", name:"horn-list", topic:"Discussion of the Horn List is not endorsed by the University.", msgs:[
-      ["osl", "A reminder that the Horn List is not affiliated with Hornell University and we encourage students not to participate.", "r::ram_lol:640"],
+      ["osl", "A reminder that the Horn List is not affiliated with Hornsby University and we encourage students not to participate.", "r::ram_lol:640"],
       ["anon", "14,212 votes this week. we're participating so hard"],
       ["anon", "laney at #2 for NINE weeks. the campaign is in its villain era", "r::ram_lol:98"],
       ["pearls", "s:14"],

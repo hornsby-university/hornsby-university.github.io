@@ -1,5 +1,5 @@
-/* Hornell University — official site parody.
-   Layout: an institutional Ivy site by day (white, carnelian, serif) that turns into
+/* Hornsby University — official site parody.
+   Layout: an institutional university site by day (white, red, gold, serif) that turns into
    "After Dark" at night: same grid, dark ink, neon, the students' own copy, stickers slapped on. */
 :root{
   --bg:#fbf9f7; --surface:#ffffff; --sunk:#f3eeea; --ink:#1a1719; --muted:#5f585b; --rule:#e5ddd8;
@@ -277,7 +277,7 @@ tr.big td{background:color-mix(in srgb,var(--red) 8%,transparent)}
 .hero > img.bg{object-position:62% 40%}
 .hero .in{padding-block:64px 56px}
 
-/* ---------- v2: the Hornell web (links to in-world sites) ---------- */
+/* ---------- v2: the Hornsby web (links to in-world sites) ---------- */
 .webgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .win{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 var(--rule);transition:transform .2s,box-shadow .2s}
 .win:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.12)}

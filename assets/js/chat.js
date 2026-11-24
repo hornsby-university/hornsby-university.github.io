@@ -23,9 +23,9 @@
     '<div class="rc-list" aria-live="polite"></div>' +
     '<div class="rc-typing" aria-hidden="true"></div>' +
     '<footer class="rc-foot"><button type="button" class="rc-input"><span>\uD83D\uDD12</span> Please log in to chat</button><button type="button" class="rc-login">Log in</button></footer>' +
-    '<div class="rc-sso" hidden><div class="rc-card"><img src="' + IMG + 'hu-02_seal_1869_paper.webp" alt=""><b>Hornell NetID</b><p>RamChat is for enrolled students only.</p>' +
-    '<p class="rc-small">No NetID yet? Any person, any study. Classes started in August, but admissions will make an exception for you.</p>' +
-    '<a class="rc-enroll" target="_blank" rel="noopener">Enroll at Hornell →</a><button type="button" class="rc-back">Keep lurking</button></div></div>';
+    '<div class="rc-sso" hidden><div class="rc-card"><img src="' + IMG + 'hu-02_seal_1869_paper.webp" alt=""><b>Hornsby NetID</b><p>RamChat is for enrolled students only.</p>' +
+    '<p class="rc-small">No NetID yet? Ever upward. Classes started in August, but admissions will make an exception for you.</p>' +
+    '<a class="rc-enroll" target="_blank" rel="noopener">Enroll at Hornsby →</a><button type="button" class="rc-back">Keep lurking</button></div></div>';
   document.body.appendChild(panel); document.body.appendChild(launcher);
   var list = panel.querySelector('.rc-list'), typing = panel.querySelector('.rc-typing'), topic = panel.querySelector('.rc-topic'),
       badge = launcher.querySelector('.rc-badge'), sso = panel.querySelector('.rc-sso');

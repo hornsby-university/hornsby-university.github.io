@@ -1,7 +1,7 @@
-/* Hornell glossary. Each term is underlined the first time it appears on a page; hover or tap to read.
+/* Hornsby glossary. Each term is underlined the first time it appears on a page; hover or tap to read.
    d = the brochure's definition (Day), n = what students mean (After Dark), href = where to read more. */
-window.HORNELL_GLOSSARY = [
-  {t:["Horn List"], d:"A weekly student poll published on a third-party app. The University does not endorse it.", n:"The 100 hottest people at Hornell, ranked by anonymous vote every Sunday at midnight. Number one is the GOAT.", href:"bleat.html#list"},
+window.HORNSBY_GLOSSARY = [
+  {t:["Horn List"], d:"A weekly student poll published on a third-party app. The University does not endorse it.", n:"The 100 hottest people at Hornsby, ranked by anonymous vote every Sunday at midnight. Number one is the GOAT.", href:"bleat.html#list"},
   {t:["the GOAT","GOAT"], d:"Short for “greatest of all time.” Also a reference to Shika, our live mascot.", n:"Number one on the Horn List. Gets a gold G on Bleat for a week. Currently Nap Girl, who has no idea.", href:"bleat.html#list"},
   {t:["the Pasture"], d:"An informal student term.", n:"The comment thread under each Horn List roasting everyone who got votes and missed the cut. Deleted every week. Back every week.", href:"bleat.html#list"},
   {t:["Bleat"], d:"An anonymous social app used by many students. Not affiliated with the University.", n:"The app. Spill, Missed Connections, a marketplace for everything and the Horn List. Names are supposed to be blurred.", href:"bleat.html"},
@@ -16,15 +16,15 @@ window.HORNELL_GLOSSARY = [
   {t:["the Cathedral"], d:"A historic utility space beneath the Quad, closed to students.", n:"The vaulted brick chamber in the steam tunnels. Raves, initials in hearts, and maybe the Golden Fleece.", href:"campus.html#legends"},
   {t:["Golden Fleece","the Fleece"], d:"A legendary secret society. The University does not recognize it.", n:"Twelve juniors wake up to a gold sheepskin on the doorstep every April. Nobody has ever confirmed it exists.", href:"greek.html"},
   {t:["Hump Day"], d:"The last day of spring classes, celebrated with a free concert on the Hump.", n:"The biggest party of the year. It has its own hill.", href:"campus.html#legends"},
-  {t:["Gorge Day"], d:"A spring tradition at Wetmore Gorge.", n:"Everyone at the Punchbowl. Swimming is a $250 fine and an email from the Dean."},
-  {t:["the Punchbowl","Punchbowl"], d:"The pool at the foot of the Wetmore Gorge falls. Swimming is prohibited.", n:"Swimming is prohibited. Everyone has swum in it."},
-  {t:["prelims","prelim"], d:"Evening midterm exams.", n:"The reason St. Ribamar's is full of candles in October."},
+  {t:["Quarry Day"], d:"A spring tradition at Wetmore Quarry.", n:"Everyone at the Punchbowl. Swimming is a $250 fine and an email from the Dean."},
+  {t:["the Punchbowl","Punchbowl"], d:"The flooded quarry pond at the bottom of Wetmore Quarry. Swimming is prohibited.", n:"Swimming is prohibited. Everyone has swum in it."},
+  {t:["midterms","midterm"], d:"Evening midterm exams.", n:"The reason St. Ribamar's is full of candles in October."},
   {t:["Maple Scholars","Maple Scholar"], d:"Students on full scholarships covering tuition, housing and meals.", n:"Full ride, 3.5 GPA, 40 service hours, no sanction above a warning. Everything else out of their own pocket.", href:"campus.html"},
   {t:["Ridge kids"], d:"Residents of the Ridge apartments.", n:"Campus shorthand for money. The elevators run on key fobs."},
   {t:["Ramsey"], d:"The bronze ram on the Quad (1926). Rubbing his horns before an exam is a tradition.", n:"Never let your partner rub them for you, or you'll break up by finals. Climax State paints him purple every November.", href:"athletics.html#rivals"},
   {t:["Ramsey Watch"], d:"Students volunteer to guard Ramsey during Horn Week.", n:"Overnight shifts in tents. Hot chocolate, flasks, sleeping bags. Climax got him in 2019 and 2023.", href:"athletics.html#rivals"},
   {t:["Horn Week"], d:"The week before the Golden Horn game against Climax State.", n:"Everything painted red, pranks in both directions, and Ramsey Watch.", href:"athletics.html#rivals"},
-  {t:["Golden Horn"], d:"The trophy of our oldest football rivalry, with Climax State, since 1904.", n:"A ram's horn on a gold base. If we win, the Chimes play all night and KEG burns a couch.", href:"athletics.html#rivals"},
+  {t:["Golden Horn"], d:"The trophy of our oldest football rivalry, with Climax State, since 1904.", n:"A ram's horn on a gold base. If we win, the Tower bell rings all night and KEG burns a couch.", href:"athletics.html#rivals"},
   {t:["Climax State"], d:"Climax State University, our football rival.", n:"The Mattress Factory. NOBODY FINISHES AT CLIMAX (banned on the stadium screens since 2011).", href:"athletics.html#rivals"},
   {t:["Nxway"], d:"Free late-night rides, 8 p.m. to 3 a.m.", n:"How every night ends. About 25 minutes on weekends. The drivers have seen everything.", href:"nxway.html"},
   {t:["Shika"], d:"Our live mascot, a Nubian goat.", n:"Has bitten two trustees and eaten a program on ESPN. The GOAT is whoever she hasn't bitten yet.", href:"athletics.html"},
