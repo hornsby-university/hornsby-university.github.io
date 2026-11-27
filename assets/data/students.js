@@ -32,5 +32,15 @@ window.HORNSBY_STUDENTS = [
     where: "Hornsby town · Morning Wood Café",
     image: "https://ella.janitorai.com/media-approved/MqdlpEpIV7e5ynfsST1_z.webp",
     url:   "https://janitorai.com/characters/103326b7-6bcd-4d7b-a361-defc2dbf3792_character-can-i-sleep-in-your-bed-stepsis-wants-to-sleep-in-your-bed-addie"
+  },
+  {
+    name:  "Valerie \"Val\" Kaczmarek",
+    year:  "Sophomore",
+    major: "Music Performance · Wiener Center",
+    title: "Your Band Rival Hates You | Valerie",
+    blurb: "Frontwoman and keyboardist of campus garage-punk band Static Teeth. In the hallway she unplugs your amp and picks fights; behind the deadbolted door of Room 14, neither of you keeps your hands off the other.",
+    where: "Wiener Center · Room 14 · Embers",
+    image: "assets/img/people/valerie-kaczmarek.webp",
+    url:   "https://janitorai.com/characters/1b29c6a1-c58c-4387-bbf5-01535603286e"
   }
 ];
