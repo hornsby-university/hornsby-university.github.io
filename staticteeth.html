@@ -43,16 +43,19 @@ img{display:block;max-width:100%}
 @media (max-width:680px){.cols{grid-template-columns:1fr;padding:18px 16px 28px}}
 .tinfo h2{margin:0 0 4px;font:700 24px/1.2 Inter,Arial,sans-serif;color:#111}
 .by{margin:0 0 18px;font-size:14px;color:#555}.by a{font-weight:600}
-.player{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.player{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .play{flex:0 0 50px;width:50px;height:44px;border:1px solid #000;border-radius:3px;background:#1a1a1a;color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center}
 .play:hover{background:#000}
 .pmeta{flex:1;min-width:0}
 .pmeta .cur{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:5px}
 .pmeta .cur b{color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pmeta .cur span{font:400 12px "Space Mono",monospace;color:#666;white-space:nowrap}
-.bar{height:8px;background:#eef0f2;border:1px solid #d4d7dc;position:relative}
-.bar i{display:block;height:100%;width:14%;background:#1d7084;transition:width .35s}
-.pnote{min-height:1.4em;margin:0 0 16px;font:400 11.5px/1.4 "Space Mono",monospace;color:#6b7280}
+.bar{height:9px;background:#eef0f2;border:1px solid #d4d7dc;position:relative;cursor:pointer}
+.bar i{display:block;height:100%;width:0%;background:#1d7084;pointer-events:none}
+.pbar-sub{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.pnote{min-height:1.4em;margin:0;font:400 11.5px/1.4 "Space Mono",monospace;color:#6b7280}
+.volw{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;font:400 11px "Space Mono",monospace;color:#6b7280}
+.volw input{width:68px;accent-color:#1d7084;cursor:pointer;margin:0}
 .buy{border-top:1px solid #eceeef;padding:14px 0}
 .buy h3{margin:0 0 4px;font:700 15px/1.3 Inter,sans-serif;color:#111;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .buy h3 .link{color:#1d7084;cursor:pointer;background:none;border:0;padding:0;font:inherit;text-decoration:underline}
@@ -60,7 +63,8 @@ img{display:block;max-width:100%}
 .buy .msg{margin-top:6px;font:400 12px/1.4 "Space Mono",monospace;color:#1d7084}
 .sold{display:inline-block;font:700 10.5px/1 "Space Mono",monospace;text-transform:uppercase;background:#eee;color:#666;border:1px solid #ccc;padding:2px 6px;border-radius:2px}
 .tlist{list-style:none;margin:8px 0 18px;padding:0;border-top:1px solid #eceeef}
-.tlist li{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #f1f3f5;font-size:13px}
+.tlist li{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #f1f3f5;font-size:13px;cursor:pointer}
+.tlist li:hover{background:#f7fafb}
 .tlist button{border:1px solid #d4d7dc;background:#f7f8f9;color:#222;width:22px;height:20px;border-radius:2px;font-size:10px;cursor:pointer;flex:0 0 22px;display:grid;place-items:center}
 .tlist li.on{background:#f3f9fb}.tlist li.on button{background:#1d7084;border-color:#1d7084;color:#fff}
 .tlist .num{color:#888;width:14px;text-align:right;font-size:12px}
@@ -109,15 +113,19 @@ img{display:block;max-width:100%}
     <main class="tinfo">
       <h2>Room 14 Demo (Live Tape)</h2>
       <p class="by">by <a href="students.html#people">Static Teeth</a> · recorded past curfew on one room mic</p>
+      <audio id="st-au" preload="metadata" src="assets/audio/deadbolt.mp3"></audio>
       <div class="player">
         <button type="button" class="play" id="st-pb" aria-label="Play">▶</button>
         <div class="pmeta">
-          <div class="cur"><b id="st-ct">1. Don&#x27;t Call It Even</b><span id="st-cd">00:00 / 03:08</span></div>
-          <div class="bar"><i id="st-bar"></i></div>
+          <div class="cur"><b id="st-ct">1. Deadbolt (Room 14 Take)</b><span id="st-cd">00:00 / --:--</span></div>
+          <div class="bar" id="st-seek" role="slider" aria-label="Seek"><i id="st-bar"></i></div>
         </div>
       </div>
-      <p class="pnote" id="st-note">press play to run the cassette demo.</p>
-      <ol class="tlist" id="st-tl"><li data-i="0" class="on"><button type="button" aria-label="Play Don&#x27;t Call It Even">▶</button><span class="num">1.</span><span class="tit">Don&#x27;t Call It Even</span><span class="dur">03:08</span></li><li data-i="1" class=""><button type="button" aria-label="Play Eleven-Oh-Five">▶</button><span class="num">2.</span><span class="tit">Eleven-Oh-Five</span><span class="dur">03:24</span></li><li data-i="2" class=""><button type="button" aria-label="Play Deadbolt (Room 14 Take)">▶</button><span class="num">3.</span><span class="tit">Deadbolt (Room 14 Take)</span><span class="dur">03:52</span></li><li data-i="3" class=""><button type="button" aria-label="Play Four Bars Past Curfew (Live at Embers)">▶</button><span class="num">4.</span><span class="tit">Four Bars Past Curfew (Live at Embers)</span><span class="dur">03:31</span></li></ol>
+      <div class="pbar-sub">
+        <p class="pnote" id="st-note">Recorded on one mic taped to a Yamaha upright in Room 14.</p>
+        <label class="volw" title="Volume">VOL <input type="range" id="st-vol" min="0" max="1" step="0.05" value="0.85"></label>
+      </div>
+      <ol class="tlist" id="st-tl"><li data-i="0" class="on"><button type="button" aria-label="Play Deadbolt (Room 14 Take)">▶</button><span class="num">1.</span><span class="tit">Deadbolt (Room 14 Take)</span><span class="dur" id="st-d0">--:--</span></li><li data-i="1" class=""><button type="button" aria-label="Play Eleven-Oh-Five">▶</button><span class="num">2.</span><span class="tit">Eleven-Oh-Five</span><span class="dur" id="st-d1">--:--</span></li><li data-i="2" class=""><button type="button" aria-label="Play Four Bars Past Curfew (Live at Embers)">▶</button><span class="num">3.</span><span class="tit">Four Bars Past Curfew (Live at Embers)</span><span class="dur" id="st-d2">--:--</span></li><li data-i="3" class=""><button type="button" aria-label="Play Don&#x27;t Call It Even">▶</button><span class="num">4.</span><span class="tit">Don&#x27;t Call It Even</span><span class="dur" id="st-d3">--:--</span></li></ol>
       <div class="buy">
         <h3><button type="button" class="link" id="st-buy">Buy Digital Album</button> <span style="font-weight:400;color:#666">name your price</span></h3>
         <p>$0 or more. $4 buys Milo gas to get the van out of Lot K.</p>
@@ -186,26 +194,55 @@ img{display:block;max-width:100%}
 </div>
 <script>
 (function(){
-  var tracks=[{"title": "Don't Call It Even", "dur": "03:08"}, {"title": "Eleven-Oh-Five", "dur": "03:24"}, {"title": "Deadbolt (Room 14 Take)", "dur": "03:52"}, {"title": "Four Bars Past Curfew (Live at Embers)", "dur": "03:31"}],notes=["Recorded on one mic taped to a Yamaha upright in Room 14\u2026", "Milo counted in too fast on track 4. Kept it anyway.", "Jess Kowalczyk fixed the feedback at 1:12.", "Someone's knocking on the steel door \u2014 ignoring it."],idx=0,on=false,step=0,tm,
+  var tracks=[{"title": "Deadbolt (Room 14 Take)", "url": "assets/audio/deadbolt.mp3", "note": "Recorded on one mic taped to a Yamaha upright in Room 14."}, {"title": "Eleven-Oh-Five", "url": "assets/audio/eleven-oh-five.mp3", "note": "Clock says 11:05. Try moving her off the bench."}, {"title": "Four Bars Past Curfew (Live at Embers)", "url": "assets/audio/four-bars-past-curfew.mp3", "note": "Milo counted in too fast on track 3. Kept it anyway."}, {"title": "Don't Call It Even", "url": "assets/audio/dont-call-it-even.mp3", "note": "Jess Kowalczyk fixed the feedback on channel three."}],idx=0,au=document.getElementById('st-au'),
       pb=document.getElementById('st-pb'),ct=document.getElementById('st-ct'),
       cd=document.getElementById('st-cd'),bar=document.getElementById('st-bar'),
-      nt=document.getElementById('st-note'),rows=[].slice.call(document.querySelectorAll('#st-tl li'));
-  function render(){
-    rows.forEach(function(r,i){r.classList.toggle('on',i===idx);r.querySelector('button').textContent=(on&&i===idx)?'❚❚':'▶';});
-    pb.textContent=on?'❚❚':'▶';
+      seek=document.getElementById('st-seek'),nt=document.getElementById('st-note'),
+      vol=document.getElementById('st-vol'),rows=[].slice.call(document.querySelectorAll('#st-tl li'));
+  au.volume=parseFloat(vol.value)||0.85;
+  function fmt(s){if(!isFinite(s)||s<0)return'--:--';var m=Math.floor(s/60),sec=Math.floor(s%60);return(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;}
+  function syncUI(){
+    var playing=!au.paused&&!au.ended;
+    rows.forEach(function(r,i){r.classList.toggle('on',i===idx);r.querySelector('button').textContent=(playing&&i===idx)?'❚❚':'▶';});
+    pb.textContent=playing?'❚❚':'▶';
     ct.textContent=(idx+1)+'. '+tracks[idx].title;
-    cd.textContent=(on?'00:'+(14+step*7):'00:00')+' / '+tracks[idx].dur;
-    bar.style.width=on?(22+((step*19)%70))+'%':'14%';
+    nt.textContent=tracks[idx].note;
+    cd.textContent=fmt(au.currentTime)+' / '+fmt(au.duration);
+    bar.style.width=(au.duration?(au.currentTime/au.duration)*100:0).toFixed(2)+'%';
   }
-  function toggle(next){
-    if(next!==undefined){on=(idx===next)?!on:true;idx=next;}else{on=!on;}
-    clearInterval(tm);
-    if(on){step=0;nt.textContent=notes[idx%notes.length];tm=setInterval(function(){step++;nt.textContent=notes[(idx+step)%notes.length];render();},2800);}
-    else{nt.textContent='tape stopped.';}
-    render();
+  function loadAndPlay(next){
+    if(next!==idx){idx=next;au.src=tracks[idx].url;au.load();au.play().catch(function(){});}
+    else if(au.paused){au.play().catch(function(){});}
+    else{au.pause();}
+    syncUI();
   }
-  pb.addEventListener('click',function(){toggle()});
-  rows.forEach(function(r){r.querySelector('button').addEventListener('click',function(){toggle(+r.dataset.i)})});
+  pb.addEventListener('click',function(){loadAndPlay(idx)});
+  rows.forEach(function(r){r.addEventListener('click',function(){loadAndPlay(+r.dataset.i)})});
+  seek.addEventListener('click',function(ev){
+    if(!au.duration)return;
+    var rect=seek.getBoundingClientRect();
+    var p=Math.max(0,Math.min(1,(ev.clientX-rect.left)/rect.width));
+    au.currentTime=p*au.duration;
+    syncUI();
+  });
+  vol.addEventListener('input',function(){au.volume=parseFloat(vol.value);});
+  au.addEventListener('play',syncUI);
+  au.addEventListener('pause',syncUI);
+  au.addEventListener('timeupdate',syncUI);
+  au.addEventListener('loadedmetadata',function(){
+    var dEl=document.getElementById('st-d'+idx);
+    if(dEl&&isFinite(au.duration))dEl.textContent=fmt(au.duration);
+    syncUI();
+  });
+  au.addEventListener('ended',function(){
+    if(idx+1<tracks.length){loadAndPlay(idx+1);}
+    else{au.pause();au.currentTime=0;syncUI();}
+  });
+  // Preload metadata durations quietly for all 4 tracks
+  tracks.forEach(function(tr,i){
+    var pr=new Audio();pr.preload='metadata';pr.src=tr.url;
+    pr.addEventListener('loadedmetadata',function(){var el=document.getElementById('st-d'+i);if(el&&isFinite(pr.duration))el.textContent=fmt(pr.duration);});
+  });
   document.getElementById('st-buy').addEventListener('click',function(){
     document.getElementById('st-bmsg').textContent='Val says keep your money and show up to Saturday\x27s set at Embers.';
   });
