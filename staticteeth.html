@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Static Teeth · Hornsby Garage-Punk</title>
-<meta name="description" content="Static Teeth: garage-punk &amp; alt-rock from Hornsby University Practice Room 14 and Embers basement.">
+<title>Room 14 Demo (Live Tape) | Static Teeth</title>
+<meta name="description" content="Room 14 Demo (Live Tape) by Static Teeth. Garage-punk &amp; alt-rock from Hornsby University.">
 <link rel="icon" href="assets/img/st-band-patch.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap">
 <style>
 .wb{position:sticky;top:0;z-index:999;display:flex;align-items:center;gap:8px;height:42px;padding:0 max(10px,env(safe-area-inset-left,0px)) 0 max(10px,env(safe-area-inset-left,0px));
  background:#dfe1e5;border-bottom:1px solid #c4c7cc;font:500 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#3c4043}
@@ -26,121 +26,201 @@
 
 
 *{box-sizing:border-box}
-body{margin:0;background:#0b090e;color:#eee8df;font:15px/1.6 Inter,system-ui,sans-serif}
-a{color:#ff5468;text-decoration:none}a:hover{text-decoration:underline}
+body{margin:0;background:#e6e8ea;color:#222;font:14px/1.55 "Helvetica Neue",Inter,Arial,sans-serif}
+a{color:#1d7084;text-decoration:none}a:hover{text-decoration:underline}
 img{display:block;max-width:100%}
-.in{max-width:1040px;margin:0 auto;padding:0 16px}
-.hero{background:radial-gradient(circle at 22% 18%,rgba(217,38,56,.26),transparent 54%),linear-gradient(180deg,#17111c,#0b090e);border-bottom:2px solid #d92638;padding:28px 0 26px}
-.hero .row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.patch{flex:0 0 132px;width:132px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.78))}
-.kicker{font:700 11.5px/1.2 "Space Mono",monospace;letter-spacing:.18em;color:#e6a43b;text-transform:uppercase;margin:0 0 8px}
-.hero h1{margin:0;font:400 clamp(34px,6vw,58px)/.96 "Archivo Black",Impact,sans-serif;letter-spacing:-.01em;color:#fff;text-transform:uppercase}
-.hero .sub{margin:10px 0 16px;max-width:600px;color:#bdb2c4;font-size:15px}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;font:700 12px/1 "Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid #3f3348;background:#18131e;color:#eee8df}
-.btn.red{background:#d92638;border-color:#ff5a6c;color:#fff}.btn:hover{text-decoration:none;filter:brightness(1.08)}
-.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:22px;padding:26px 0}
-@media (max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:#141019;border:1px solid #2e2436;border-radius:14px;padding:18px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
-.card h2{margin:0 0 4px;font:400 22px/1.15 "Archivo Black",Impact,sans-serif;color:#fff;letter-spacing:.01em;text-transform:uppercase}
-.card .hint{margin:0 0 14px;font:400 12px/1.4 "Space Mono",monospace;color:#9f93a8}
-.np{background:#0c0910;border:1px solid #49212c;border-top:2px solid #d92638;border-radius:10px;padding:12px 14px;margin-bottom:14px}
-.np b{display:block;font-size:16px;color:#fff;margin-bottom:3px}
-.np small{display:block;font:400 11.5px/1.3 "Space Mono",monospace;color:#e6a43b;margin-bottom:10px}
-.np audio{width:100%;display:block;color-scheme:dark}
-.tlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.tlist button{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:8px;border:1px solid #282030;background:#191420;color:#eee8df;cursor:pointer;font:500 13.5px/1.3 Inter,sans-serif}
-.tlist button:hover{border-color:#e6a43b}
-.tlist button.on{background:#23131b;border-color:#d92638}
-.tlist .n{font:700 11px/1 "Space Mono",monospace;color:#e6a43b;flex:0 0 22px}
-.tlist .tt{flex:1;min-width:0}
-.tlist .tm{font:400 11px/1 "Space Mono",monospace;color:#8e8298}
-.flyer{display:grid;gap:10px}
-.gig{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;background:#191420;border:1px solid #2d2436;border-left:3px solid #e6a43b;border-radius:8px}
-.gig b{display:block;color:#fff;font-size:14.5px}
-.gig span{display:block;font:400 12px/1.4 "Space Mono",monospace;color:#9f93a8}
-.gig a{flex:0 0 auto;font:700 11px/1 "Space Mono",monospace;padding:7px 10px;border-radius:6px;background:#241c2c;border:1px solid #443552;color:#e6a43b}
-.sec{padding:10px 0 28px}
-.sec h2{margin:0 0 12px;font:400 24px/1.1 "Archivo Black",Impact,sans-serif;color:#fff;text-transform:uppercase}
-.band{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.mem{background:#141019;border:1px solid #2e2436;border-radius:12px;overflow:hidden}
-.mem img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;background:#1a1520}
-.mem .bd{padding:12px 14px}
-.mem b{display:block;color:#fff;font-size:15.5px}
-.mem i{display:block;font-style:normal;font:700 11px/1.3 "Space Mono",monospace;color:#e6a43b;margin:3px 0 7px}
-.mem p{margin:0;color:#b8adc0;font-size:13px;line-height:1.45}
-.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
-@media (max-width:640px){.photos{grid-template-columns:1fr}}
-.photos figure{margin:0;background:#141019;border:1px solid #2e2436;border-radius:12px;overflow:hidden}
-.photos img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 22%}
-.photos figcaption{padding:9px 12px;font:400 11.5px/1.3 "Space Mono",monospace;color:#9f93a8}
-.ft{text-align:center;font:400 12px/1.5 "Space Mono",monospace;color:#7f7488;padding:18px 16px 38px;border-top:1px solid #241c2b}
+.bcbar{background:#1d1f21;color:#d6d9dc;font-size:12.5px;border-bottom:1px solid #000}
+.bcbar .in{max-width:975px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.bclogo{font:700 16px/1 Inter,sans-serif;letter-spacing:-.02em;color:#fff;display:inline-flex;align-items:center;gap:6px}
+.bclogo i{display:inline-block;width:16px;height:11px;background:#629aa9;transform:skewX(-24deg)}
+.bcbar nav{display:flex;gap:14px;margin-left:auto;color:#aeb4ba;font-weight:600;font-size:12px}
+.sheet{max-width:975px;margin:0 auto 44px;background:#fff;border-left:1px solid #d8dade;border-right:1px solid #d8dade;border-bottom:1px solid #d8dade;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.banner{background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px),#141316;color:#f5f2eb;padding:24px 28px 20px;border-bottom:4px solid #1d7084;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.banner h1{margin:0;font:400 clamp(30px,5vw,44px)/.95 "Archivo Black",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.banner span{font:400 12px/1.3 "Space Mono",monospace;color:#b8b5ad;letter-spacing:.08em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 310px 180px;gap:26px;padding:26px 28px 34px;align-items:start}
+@media (max-width:920px){.cols{grid-template-columns:minmax(0,1fr) 280px}.side{grid-column:1 / -1;border-top:1px solid #e6e8ea;padding-top:18px}}
+@media (max-width:680px){.cols{grid-template-columns:1fr;padding:18px 16px 28px}}
+.tinfo h2{margin:0 0 4px;font:700 24px/1.2 Inter,Arial,sans-serif;color:#111}
+.by{margin:0 0 18px;font-size:14px;color:#555}.by a{font-weight:600}
+.player{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.play{flex:0 0 50px;width:50px;height:44px;border:1px solid #000;border-radius:3px;background:#1a1a1a;color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center}
+.play:hover{background:#000}
+.pmeta{flex:1;min-width:0}
+.pmeta .cur{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:5px}
+.pmeta .cur b{color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmeta .cur span{font:400 12px "Space Mono",monospace;color:#666;white-space:nowrap}
+.bar{height:8px;background:#eef0f2;border:1px solid #d4d7dc;position:relative}
+.bar i{display:block;height:100%;width:14%;background:#1d7084;transition:width .35s}
+.pnote{min-height:1.4em;margin:0 0 16px;font:400 11.5px/1.4 "Space Mono",monospace;color:#6b7280}
+.buy{border-top:1px solid #eceeef;padding:14px 0}
+.buy h3{margin:0 0 4px;font:700 15px/1.3 Inter,sans-serif;color:#111;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.buy h3 .link{color:#1d7084;cursor:pointer;background:none;border:0;padding:0;font:inherit;text-decoration:underline}
+.buy p{margin:3px 0 0;font-size:12.5px;color:#555}
+.buy .msg{margin-top:6px;font:400 12px/1.4 "Space Mono",monospace;color:#1d7084}
+.sold{display:inline-block;font:700 10.5px/1 "Space Mono",monospace;text-transform:uppercase;background:#eee;color:#666;border:1px solid #ccc;padding:2px 6px;border-radius:2px}
+.tlist{list-style:none;margin:8px 0 18px;padding:0;border-top:1px solid #eceeef}
+.tlist li{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #f1f3f5;font-size:13px}
+.tlist button{border:1px solid #d4d7dc;background:#f7f8f9;color:#222;width:22px;height:20px;border-radius:2px;font-size:10px;cursor:pointer;flex:0 0 22px;display:grid;place-items:center}
+.tlist li.on{background:#f3f9fb}.tlist li.on button{background:#1d7084;border-color:#1d7084;color:#fff}
+.tlist .num{color:#888;width:14px;text-align:right;font-size:12px}
+.tlist .tit{flex:1;min-width:0;color:#222;font-weight:500}
+.tlist .dur{font:400 12px "Space Mono",monospace;color:#888}
+.liner{margin:14px 0;padding-top:12px;border-top:1px solid #eceeef;font-size:13px;color:#333}
+.liner p{margin:0 0 8px}
+.credits{font-size:12px;color:#666}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:11.5px;color:#555;background:#f1f3f5;border:1px solid #e1e4e8;padding:2px 7px;border-radius:2px}
+.artbox .cov{aspect-ratio:1;background:repeating-linear-gradient(135deg,#18161b 0 6px,#121014 6px 12px);border:1px solid #222;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}
+.artbox .cov img{width:76%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8))}
+.artbox .tape{background:#efe7d3;color:#191614;font:700 11px/1 "Space Mono",monospace;padding:5px 10px;transform:rotate(-1.5deg);box-shadow:0 2px 5px rgba(0,0,0,.45);letter-spacing:.06em}
+.actions{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:12.5px;color:#555;border-bottom:1px solid #eceeef}
+.actions button{background:#fff;border:1px solid #d4d7dc;border-radius:3px;padding:4px 9px;font-size:12px;color:#333;cursor:pointer}
+.actions button.on{border-color:#1d7084;color:#1d7084;font-weight:600}
+.sup{margin-top:14px}
+.sup h4{margin:0 0 10px;font:700 12px/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#555}
+.sup .row{display:flex;gap:10px;margin-bottom:12px;font-size:12.5px;line-height:1.4}
+.sup .av{flex:0 0 34px;width:34px;height:34px;border-radius:2px;overflow:hidden;background:#222;color:#fff;display:grid;place-items:center;font:700 11px "Space Mono",monospace}
+.sup .av img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.sup b{display:block;color:#111;font-size:12.5px}.sup p{margin:1px 0 0;color:#444}
+.side .sq{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 20%;border:1px solid #d4d7dc;margin-bottom:8px}
+.side h3{margin:0;font:700 15px/1.25 Inter,sans-serif;color:#111}
+.side .loc{font-size:12px;color:#666;margin:2px 0 10px}
+.follow{width:100%;padding:6px 10px;border:1px solid #1d7084;border-radius:3px;background:#fff;color:#1d7084;font:600 12.5px/1 Inter,sans-serif;cursor:pointer}
+.follow.on{background:#1d7084;color:#fff}
+.fmsg{font-size:11.5px;color:#666;margin:6px 0 14px;min-height:1.2em}
+.ssec{border-top:1px solid #eceeef;padding-top:11px;margin-top:12px;font-size:12px}
+.ssec h4{margin:0 0 6px;font:700 11px/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#666}
+.ssec ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ssec li small{display:block;color:#777;font-size:11px}
+.ft{background:#f5f6f7;border-top:1px solid #e2e4e8;padding:14px 28px;font-size:12px;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
-<div class="wb" role="navigation" aria-label="Browser"><div class="nav"><button type="button" onclick="history.length>1?history.back():location.href='web.html'" aria-label="Back">←</button><button type="button" class="fwd" onclick="history.forward()" aria-label="Forward">→</button><a href="staticteeth.html" aria-label="Reload">↻</a></div><div class="url"><span class="lock">🔒</span><b>staticteeth.bandcamp.com</b><span>/room14</span></div><div class="tabs"><a href="web.html"><span aria-hidden="true">🔎</span><span class="lbl">Ramble</span></a><a href="index.html"><img src="assets/img/hu-01_seal_paper.webp" alt=""><span class="lbl">hornsby.edu</span></a></div></div>
+<div class="wb" role="navigation" aria-label="Browser"><div class="nav"><button type="button" onclick="history.length>1?history.back():location.href='web.html'" aria-label="Back">←</button><button type="button" class="fwd" onclick="history.forward()" aria-label="Forward">→</button><a href="staticteeth.html" aria-label="Reload">↻</a></div><div class="url"><span class="lock">🔒</span><b>staticteeth.bandcamp.com</b><span>/album/room-14-demo</span></div><div class="tabs"><a href="web.html"><span aria-hidden="true">🔎</span><span class="lbl">Ramble</span></a><a href="index.html"><img src="assets/img/hu-01_seal_paper.webp" alt=""><span class="lbl">hornsby.edu</span></a></div></div>
 
-<header class="hero">
-  <div class="in">
-    <div class="row">
-      <div class="patch"><img src="assets/img/st-band-patch.webp" alt="Static Teeth patch"></div>
-      <div>
-        <p class="kicker">Hornsby, NY · Garage-Punk / Alt-Rock · Practice Room 14</p>
-        <h1>Static Teeth</h1>
-        <p class="sub">Four working-class kids rattling cinderblock in the Wiener Center Catacombs until 2 a.m., hauling their own amps down to Embers every Saturday night.</p>
-        <div class="cta">
-          <a class="btn red" href="https://janitorai.com/characters/1b29c6a1-c58c-4387-bbf5-01535603286e" target="_blank" rel="noopener">Chat with Valerie on JAI ↗</a>
-          <a class="btn" href="embers.html">Saturday @ Embers</a>
-          <a class="btn" href="students.html">Hornsby People</a>
+<div class="bcbar"><div class="in"><span class="bclogo"><i></i>bandcamp</span><nav><span>Discover</span><span>Room 14</span><span>Hornsby DIY</span></nav></div></div>
+<div class="sheet">
+  <header class="banner">
+    <div><h1>Static Teeth</h1><span>HORNSBY, NEW YORK · WIENER CENTER BASEMENT</span></div>
+    <span>EST. LAST OCTOBER · STILL OWE MILO $40 FOR GAS</span>
+  </header>
+  <div class="cols">
+    <main class="tinfo">
+      <h2>Room 14 Demo (Live Tape)</h2>
+      <p class="by">by <a href="students.html#people">Static Teeth</a> · recorded past curfew on one room mic</p>
+      <div class="player">
+        <button type="button" class="play" id="st-pb" aria-label="Play">▶</button>
+        <div class="pmeta">
+          <div class="cur"><b id="st-ct">1. Don&#x27;t Call It Even</b><span id="st-cd">00:00 / 03:08</span></div>
+          <div class="bar"><i id="st-bar"></i></div>
         </div>
       </div>
-    </div>
-  </div>
-</header>
-<main class="in">
-  <div class="grid">
-    <section class="card">
-      <h2>Room 14 — Live Rotation &amp; Demo Tape</h2>
-      <p class="hint">Click any track to load the cassette player</p>
-      <div class="np">
-        <b id="st-t">Misery Business — Paramore</b>
-        <small id="st-m">Room 14 Side A</small>
-        <audio id="st-a" src="https://files.catbox.moe/f2pgwy.mp3" controls preload="none"></audio>
+      <p class="pnote" id="st-note">press play to run the cassette demo.</p>
+      <ol class="tlist" id="st-tl"><li data-i="0" class="on"><button type="button" aria-label="Play Don&#x27;t Call It Even">▶</button><span class="num">1.</span><span class="tit">Don&#x27;t Call It Even</span><span class="dur">03:08</span></li><li data-i="1" class=""><button type="button" aria-label="Play Eleven-Oh-Five">▶</button><span class="num">2.</span><span class="tit">Eleven-Oh-Five</span><span class="dur">03:24</span></li><li data-i="2" class=""><button type="button" aria-label="Play Deadbolt (Room 14 Take)">▶</button><span class="num">3.</span><span class="tit">Deadbolt (Room 14 Take)</span><span class="dur">03:52</span></li><li data-i="3" class=""><button type="button" aria-label="Play Four Bars Past Curfew (Live at Embers)">▶</button><span class="num">4.</span><span class="tit">Four Bars Past Curfew (Live at Embers)</span><span class="dur">03:31</span></li></ol>
+      <div class="buy">
+        <h3><button type="button" class="link" id="st-buy">Buy Digital Album</button> <span style="font-weight:400;color:#666">name your price</span></h3>
+        <p>$0 or more. $4 buys Milo gas to get the van out of Lot K.</p>
+        <p class="msg" id="st-bmsg"></p>
       </div>
-      <ul class="tlist" id="st-list"><li><button type="button" data-i="0" class="on"><span class="n">01</span><span class="tt">Misery Business — Paramore</span><span class="tm">3:18</span></button></li><li><button type="button" data-i="1" class=""><span class="n">02</span><span class="tt">Ignorance — Paramore</span><span class="tm">3:39</span></button></li><li><button type="button" data-i="2" class=""><span class="n">03</span><span class="tt">Celebrity Skin — Hole</span><span class="tm">2:42</span></button></li><li><button type="button" data-i="3" class=""><span class="n">04</span><span class="tt">Bad Reputation — Joan Jett &amp; the Blackhearts</span><span class="tm">2:49</span></button></li><li><button type="button" data-i="4" class=""><span class="n">05</span><span class="tt">Gold Guns Girls — Metric</span><span class="tm">4:05</span></button></li><li><button type="button" data-i="5" class=""><span class="n">06</span><span class="tt">Make Me Wanna Die — The Pretty Reckless</span><span class="tm">3:54</span></button></li><li><button type="button" data-i="6" class=""><span class="n">07</span><span class="tt">Violet — Hole</span><span class="tm">3:24</span></button></li></ul>
-    </section>
-    <section class="card">
-      <h2>Shows &amp; Campus Orbit</h2>
-      <p class="hint">Where to catch Static Teeth before Petrucci locks the stairs</p>
-      <div class="flyer"><div class="gig"><div><b>THU · 22:30 · SIMP Basement Show</b><span>Greek Row · $3 at the door</span></div><a href="simp.html">SIMP House ↗</a></div><div class="gig"><div><b>SAT · 23:30 · Embers Basement Stage</b><span>Downtown Broadway · 18+ · Under-21 flame stamp</span></div><a href="embers.html">Embers ↗</a></div><div class="gig"><div><b>THU–SAT · 02:00 · WHRN 88.7 After Hours</b><span>Room 14 Demo spinning on DJ Dizzy&#x27;s late rotation</span></div><a href="whrn.html">WHRN 88.7 ↗</a></div></div>
-      <div style="margin-top:16px;padding:12px 14px;background:#100d14;border:1px dashed #3d2e47;border-radius:10px;font-size:13px;color:#bdb2c4">
-        <b style="color:#e6a43b;font-family:'Space Mono',monospace;font-size:11px;display:block;margin-bottom:4px">WIENER CENTER · ROOM 14 BOOKING</b>
-        Valerie's block runs 21:00–23:00. Five minutes late forfeits your slot. Sheet music over the door glass means keep walking.
+      <div class="buy">
+        <h3>Type II CrO2 Cassette (Sharpie-labeled) · $5 USD <span class="sold">Sold Out</span></h3>
+        <p>Batch of 25. Milo left the last 14 in the Econoline and forgot which lot.</p>
       </div>
-    </section>
-  </div>
-  <section class="sec">
-    <h2>Lineup</h2>
-    <div class="band"><article class="mem"><img src="assets/img/people/valerie-kaczmarek.webp" alt="Valerie &quot;Val&quot; Kaczmarek" loading="lazy"><div class="bd"><b>Valerie &quot;Val&quot; Kaczmarek</b><i>Vocals · Upright Piano &amp; Keys</i><p>Writes every vocal hook by ear, hauls her own keyboard up three concrete flights, and guards Practice Room 14 past midnight.</p></div></article><article class="mem"><img src="assets/img/people/tess.webp" alt="Tess" loading="lazy"><div class="bd"><b>Tess</b><i>Bass · GOTH Sister</i><p>New Jersey junior. Deadpan rhythmic anchor and the only person at Hornsby who can tell Val a chorus drags without getting shoved.</p></div></article><article class="mem"><img src="assets/img/people/devon.webp" alt="Devon" loading="lazy"><div class="bd"><b>Devon</b><i>Lead Guitar</i><p>Quiet junior from Syracuse with a cherry-sunburst double-cut. Coils his cables and stays out of Val&#x27;s screaming matches.</p></div></article><article class="mem"><img src="assets/img/people/milo.webp" alt="Milo" loading="lazy"><div class="bd"><b>Milo</b><i>Drums &amp; Ford Econoline</i><p>Loud sophomore from Cleveland who hauls the backline in his dented white van — and forgets Val&#x27;s spare dorm key in the glovebox.</p></div></article></div>
-  </section>
-  <section class="sec">
-    <h2>Live &amp; Backstage Stills</h2>
-    <div class="photos">
-      <figure><img src="assets/img/st-embers-live.webp" alt="Valerie at Embers"><figcaption>Embers basement stage · Broadway, Hornsby</figcaption></figure>
-      <figure><img src="assets/img/st-room14-keys.webp" alt="Valerie in Room 14"><figcaption>The Catacombs · Practice Room 14 after midnight</figcaption></figure>
+      <div class="liner">
+        <p>Four noisy tracks tracked live in Practice Room 14 between 11 p.m. and HUPD lockup, plus one phone-board pull from Saturday night at <a href="embers.html">Embers</a>. No overdubs, no click track, no Kingsbridge studio budget.</p>
+        <p class="credits">released November 2026 · Valerie Kaczmarek (keys, vocals), Tess (bass), Devon (guitar), Milo (drums). Engineered live by Jess Kowalczyk when she wasn't muting channel 3.</p>
+        <div class="tags"><span>#garage punk</span><span>#alt rock</span><span>#hornsby</span><span>#upstate ny</span><span>#wiener center</span><span>#room 14</span><span>#diy</span><span>#live tape</span></div>
+      </div>
+    </main>
+    <div class="artbox">
+      <div class="cov">
+        <img src="assets/img/st-band-patch.webp" alt="Static Teeth Room 14 Demo cover">
+        <span class="tape">ROOM 14 DEMO · SIDE A</span>
+      </div>
+      <div class="actions">
+        <span><a href="whrn.html">Heard on WHRN 88.7</a></span>
+        <button type="button" id="st-wish">♡ Wishlist (<span id="st-wc">47</span>)</button>
+      </div>
+      <div class="sup">
+        <h4>Supported by</h4>
+        <div class="row"><div class="av"><img src='assets/img/people/jess-kowalczyk.webp' alt=jess.k></div><div><b>jess.k</b><p>mixed this board twice. if you play channel three clipped again i&#x27;m muting the wedges</p></div></div><div class="row"><div class="av"><img src='assets/img/people/dj-dizzy.webp' alt=djdizzy></div><div><b>djdizzy</b><p>spun track 2 at 2:14 a.m. on After Hours. three people in Hews texted asking who the blonde screaming at her keyboard was</p></div></div><div class="row"><div class="av"><img src='assets/img/people/tess.webp' alt=tess.goth></div><div><b>tess.goth</b><p>buying my own band&#x27;s digital album for $0 so the analytics go up</p></div></div><div class="row"><div class="av"><img src='assets/img/people/milo.webp' alt=milo_van></div><div><b>milo_van</b><p>BRO DID WE PUT THESE ON CASSETTE YET (found half a box under the spare tire)</p></div></div><div class="row"><div class="av"><span style=background:#1b5e36;width:100%;height:100%;display:grid;place-items:center>KP</span></div><div><b>kevin.simp</b><p>great live sound at Thursday&#x27;s basement show!! please stop leaving soda cans on our laundry room server rack</p></div></div>
+      </div>
     </div>
-  </section>
-</main>
-<footer class="ft">Static Teeth · Hornsby, NY · <a href="embers.html">Embers</a> · <a href="whrn.html">WHRN 88.7</a> · <a href="web.html">Ramble</a></footer>
+    <aside class="side">
+      <img class="sq" src="assets/img/st-room14-keys.webp" alt="Valerie Kaczmarek">
+      <h3>Static Teeth</h3>
+      <p class="loc">Hornsby, New York</p>
+      <button type="button" class="follow" id="st-fl">+ Follow</button>
+      <p class="fmsg" id="st-fm"></p>
+      <div class="ssec">
+        <h4>Lineup</h4>
+        <ul>
+          <li><b><a href="students.html#people">Valerie Kaczmarek</a></b><small>vocals, upright piano</small></li>
+          <li><b><a href="students.html#people">Tess</a></b><small>bass · <a href="goth.html">GOTH</a></small></li>
+          <li><b><a href="students.html#people">Devon</a></b><small>lead guitar</small></li>
+          <li><b><a href="students.html#people">Milo</a></b><small>drums, white Econoline</small></li>
+        </ul>
+      </div>
+      <div class="ssec">
+        <h4>Upcoming shows</h4>
+        <ul>
+          <li><b><a href="simp.html">Thu · SIMP Basement</a></b><small>$3 · rooftop house</small></li>
+          <li><b><a href="embers.html">Sat · Embers (18+)</a></b><small>11:30 basement stage</small></li>
+          <li><b><a href="whrn.html">WHRN After Hours</a></b><small>2 a.m. demo rotation</small></li>
+        </ul>
+      </div>
+      <div class="ssec">
+        <h4>Discography</h4>
+        <ul>
+          <li><b>Room 14 Demo (Live Tape)</b><small>Nov 2026</small></li>
+          <li><b>SIMP Basement (Phone Audio)</b><small>Oct 2025</small></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <footer class="ft">
+    <span>staticteeth.bandcamp.com · Practice Room 14, Wiener Center Basement</span>
+    <span><a href="embers.html">Embers</a> · <a href="whrn.html">WHRN 88.7</a> · <a href="students.html">People</a> · <a href="web.html">Ramble!</a></span>
+  </footer>
+</div>
 <script>
 (function(){
-  var tracks=[{"title": "Misery Business \u2014 Paramore", "tag": "Room 14 Side A", "url": "https://files.catbox.moe/f2pgwy.mp3"}, {"title": "Ignorance \u2014 Paramore", "tag": "Room 14 Side A", "url": "https://files.catbox.moe/1gfenb.mp3"}, {"title": "Celebrity Skin \u2014 Hole", "tag": "Embers Basement", "url": "https://files.catbox.moe/h3c95c.mp3"}, {"title": "Bad Reputation \u2014 Joan Jett & the Blackhearts", "tag": "Wiener Hallway", "url": "https://files.catbox.moe/db6leb.mp3"}, {"title": "Gold Guns Girls \u2014 Metric", "tag": "Mainstage Check", "url": "https://files.catbox.moe/mgmt89.mp3"}, {"title": "Make Me Wanna Die \u2014 The Pretty Reckless", "tag": "Deadbolt \u00b7 02:00 A.M.", "url": "https://files.catbox.moe/ltd91s.mp3"}, {"title": "Violet \u2014 Hole", "tag": "After Hours \u00b7 03:00", "url": "https://files.catbox.moe/uyndhw.mp3"}],a=document.getElementById('st-a'),t=document.getElementById('st-t'),m=document.getElementById('st-m'),
-      btns=[].slice.call(document.querySelectorAll('#st-list button'));
-  btns.forEach(function(b){b.addEventListener('click',function(){
-    var d=tracks[+b.dataset.i]; if(!d)return;
-    btns.forEach(function(x){x.classList.toggle('on',x===b)});
-    t.textContent=d.title; m.textContent=d.tag; a.src=d.url; a.play().catch(function(){});
-  })});
+  var tracks=[{"title": "Don't Call It Even", "dur": "03:08"}, {"title": "Eleven-Oh-Five", "dur": "03:24"}, {"title": "Deadbolt (Room 14 Take)", "dur": "03:52"}, {"title": "Four Bars Past Curfew (Live at Embers)", "dur": "03:31"}],notes=["Recorded on one mic taped to a Yamaha upright in Room 14\u2026", "Milo counted in too fast on track 4. Kept it anyway.", "Jess Kowalczyk fixed the feedback at 1:12.", "Someone's knocking on the steel door \u2014 ignoring it."],idx=0,on=false,step=0,tm,
+      pb=document.getElementById('st-pb'),ct=document.getElementById('st-ct'),
+      cd=document.getElementById('st-cd'),bar=document.getElementById('st-bar'),
+      nt=document.getElementById('st-note'),rows=[].slice.call(document.querySelectorAll('#st-tl li'));
+  function render(){
+    rows.forEach(function(r,i){r.classList.toggle('on',i===idx);r.querySelector('button').textContent=(on&&i===idx)?'❚❚':'▶';});
+    pb.textContent=on?'❚❚':'▶';
+    ct.textContent=(idx+1)+'. '+tracks[idx].title;
+    cd.textContent=(on?'00:'+(14+step*7):'00:00')+' / '+tracks[idx].dur;
+    bar.style.width=on?(22+((step*19)%70))+'%':'14%';
+  }
+  function toggle(next){
+    if(next!==undefined){on=(idx===next)?!on:true;idx=next;}else{on=!on;}
+    clearInterval(tm);
+    if(on){step=0;nt.textContent=notes[idx%notes.length];tm=setInterval(function(){step++;nt.textContent=notes[(idx+step)%notes.length];render();},2800);}
+    else{nt.textContent='tape stopped.';}
+    render();
+  }
+  pb.addEventListener('click',function(){toggle()});
+  rows.forEach(function(r){r.querySelector('button').addEventListener('click',function(){toggle(+r.dataset.i)})});
+  document.getElementById('st-buy').addEventListener('click',function(){
+    document.getElementById('st-bmsg').textContent='Val says keep your money and show up to Saturday\x27s set at Embers.';
+  });
+  var wl=document.getElementById('st-wish'),wc=document.getElementById('st-wc');
+  wl.addEventListener('click',function(){
+    var a=wl.classList.toggle('on');
+    wc.textContent=a?'48':'47';
+    wl.firstChild.textContent=a?'♥ In Wishlist (':'♡ Wishlist (';
+  });
+  var fl=document.getElementById('st-fl'),fm=document.getElementById('st-fm');
+  fl.addEventListener('click',function(){
+    var a=fl.classList.toggle('on');
+    fl.textContent=a?'✓ Following':'+ Follow';
+    fm.textContent=a?'Val saw and pretended not to notice.':'';
+  });
 })();
 </script>
 </body>
