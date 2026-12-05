@@ -102,7 +102,97 @@
     showPlaceArt(p); renderPanel(); renderCrumbs(); renderList();
   }
   back.addEventListener('click', function(){ location.hash = cur.p ? cur.d.id : ''; });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && cur.d) location.hash = cur.p ? cur.d.id : ''; });
+
+  // ---------- live map search (places, dorms, students) ----------
+  var q = root.querySelector('.mx-q'), clr = root.querySelector('.mx-clear'), resBox = root.querySelector('.mx-results');
+  var idx = [], activeIdx = -1;
+  if (q && resBox) {
+    M.districts.forEach(function(d){
+      idx.push({kind:'district', hash:'#' + d.id, name:d.name, dist:'District', kick:d.kick, tags:[], text:[d.name, d.kick, d.d, d.n].join(' ').toLowerCase()});
+      d.places.forEach(function(p){
+        idx.push({kind:'place', hash:'#' + d.id + '/' + p.id, name:p.name, dist:d.name, kick:p.kick, tags:p.tags || [], text:[p.name, p.kick, p.d, p.n, d.name].concat(p.tags || []).join(' ').toLowerCase()});
+      });
+    });
+    function runSearch(term){
+      var s = term.trim().toLowerCase();
+      clr.hidden = !term;
+      activeIdx = -1;
+      if (!s) { resBox.hidden = true; resBox.innerHTML = ''; return; }
+      var terms = s.split(/\s+/).filter(Boolean), scored = [];
+      idx.forEach(function(it){
+        for (var i = 0; i < terms.length; i++) if (it.text.indexOf(terms[i]) < 0) return;
+        var nl = it.name.toLowerCase(), score = 0, matchedTag = '';
+        if (nl === s) score += 120;
+        else if (nl.indexOf(s) === 0) score += 90;
+        else if (nl.indexOf(s) >= 0) score += 65;
+        if (it.tags.length) {
+          for (var t = 0; t < it.tags.length; t++) {
+            if (it.tags[t].toLowerCase().indexOf(s) >= 0) { score += 50; matchedTag = it.tags[t]; break; }
+          }
+          if (!matchedTag && terms.length > 1) {
+            for (var t2 = 0; t2 < it.tags.length; t2++) {
+              var tl = it.tags[t2].toLowerCase(), all = true;
+              for (var k = 0; k < terms.length; k++) if (tl.indexOf(terms[k]) < 0) { all = false; break; }
+              if (all) { score += 45; matchedTag = it.tags[t2]; break; }
+            }
+          }
+        }
+        if (it.kick.toLowerCase().indexOf(s) >= 0) score += 25;
+        if (it.kind === 'place') score += 5;
+        scored.push({item:it, score:score, tag:matchedTag});
+      });
+      scored.sort(function(a,b){ return b.score - a.score || a.item.name.localeCompare(b.item.name); });
+      var top = scored.slice(0, 10);
+      if (!top.length) {
+        resBox.innerHTML = '<div class="mx-empty">No places or students matched “' + esc(term.trim()) + '”.</div>';
+      } else {
+        resBox.innerHTML = top.map(function(entry, i){
+          var it = entry.item;
+          return '<a class="mx-res" role="option" data-i="' + i + '" href="' + it.hash + '">' +
+            '<div class="mx-res-top"><b>' + esc(it.name) + '</b><span class="mx-res-dist">' + esc(it.dist) + '</span></div>' +
+            '<div class="mx-res-sub">' + esc(it.kick) + (entry.tag ? ' <i class="mx-res-tag">' + esc(entry.tag) + '</i>' : '') + '</div>' +
+            '</a>';
+        }).join('');
+      }
+      resBox.hidden = false;
+    }
+    function closeSearch(){ resBox.hidden = true; activeIdx = -1; }
+    function paintActive(){
+      var els = resBox.querySelectorAll('.mx-res');
+      for (var i = 0; i < els.length; i++) els[i].classList.toggle('on', i === activeIdx);
+      if (activeIdx >= 0 && els[activeIdx]) els[activeIdx].scrollIntoView({block:'nearest'});
+    }
+    q.addEventListener('input', function(){ runSearch(q.value); });
+    q.addEventListener('focus', function(){ if (q.value.trim()) runSearch(q.value); });
+    q.addEventListener('keydown', function(e){
+      var els = resBox.querySelectorAll('.mx-res');
+      if (e.key === 'ArrowDown' && els.length) { e.preventDefault(); activeIdx = (activeIdx + 1) % els.length; paintActive(); }
+      else if (e.key === 'ArrowUp' && els.length) { e.preventDefault(); activeIdx = (activeIdx <= 0 ? els.length : activeIdx) - 1; paintActive(); }
+      else if (e.key === 'Enter' && !resBox.hidden && els.length) {
+        e.preventDefault();
+        var pick = els[activeIdx >= 0 ? activeIdx : 0];
+        if (pick) { location.hash = pick.getAttribute('href').slice(1); closeSearch(); q.blur(); }
+      } else if (e.key === 'Escape') {
+        if (!resBox.hidden) { e.stopPropagation(); closeSearch(); }
+        else if (q.value) { e.stopPropagation(); q.value = ''; clr.hidden = true; }
+      }
+    });
+    clr.addEventListener('click', function(){ q.value = ''; clr.hidden = true; closeSearch(); q.focus(); });
+    resBox.addEventListener('click', function(e){
+      var a = e.target.closest('.mx-res');
+      if (a) { closeSearch(); q.blur(); }
+    });
+    document.addEventListener('click', function(e){ if (!e.target.closest('.mx-search')) closeSearch(); });
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && q && document.activeElement !== q && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) {
+      e.preventDefault(); q.focus();
+    } else if (e.key === 'Escape') {
+      if (resBox && !resBox.hidden) { resBox.hidden = true; return; }
+      if (cur.d) location.hash = cur.p ? cur.d.id : '';
+    }
+  });
   window.addEventListener('hashchange', route);
   route();
 })();

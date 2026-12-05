@@ -42,5 +42,15 @@ window.HORNSBY_STUDENTS = [
     where: "Wiener Center · Room 14 · Embers",
     image: "assets/img/people/valerie-kaczmarek.webp",
     url:   "https://janitorai.com/characters/1b29c6a1-c58c-4387-bbf5-01535603286e"
+  },
+  {
+    name:  "Natasha \"Tasha\" Dawson",
+    year:  "Sophomore",
+    major: "Sports Management · Rams WBB #4",
+    title: "Win, and I'm Yours. Bet?",
+    blurb: "Hornsby's undefeated point guard got so cocky she bet herself for the night against a $7 iced coffee, then bricked Shot #1 off her own ponytail. Now the ball is in your hands.",
+    where: "The Ridge · Hornsby Rec · The Ram Pen",
+    image: "assets/img/people/natasha-tasha-dawson.webp",
+    url:   "https://janitorai.com/characters/76751484-4903-42c1-83f3-8e0a1e5ca215"
   }
 ];
