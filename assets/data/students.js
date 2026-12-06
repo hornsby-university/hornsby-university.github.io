@@ -41,7 +41,7 @@ window.HORNSBY_STUDENTS = [
     blurb: "Frontwoman and keyboardist of campus garage-punk band Static Teeth. In the hallway she unplugs your amp and picks fights; behind the deadbolted door of Room 14, neither of you keeps your hands off the other.",
     where: "Wiener Center · Room 14 · Embers",
     image: "assets/img/people/valerie-kaczmarek.webp",
-    url:   "https://janitorai.com/characters/1b29c6a1-c58c-4387-bbf5-01535603286e"
+    url:   "https://janitorai.com/characters/b44a15d7-8793-45da-b49c-21f208cb35d7_character-just-shut-up-and-fuck-me-your-band-rival-hates-your-guts-valerie"
   },
   {
     name:  "Natasha \"Tasha\" Dawson",
