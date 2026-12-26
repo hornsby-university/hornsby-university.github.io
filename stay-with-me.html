@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stay With Me (真夜中のドア) · @CrazyIto 1979 Vinyl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060811;
+      --ink: #f4efe6;
+      --muted: rgba(244, 239, 230, 0.66);
+      --amber: #f5a623;
+      --crimson: #ff3358;
+      --cyan: #38d9f5;
+      --line: rgba(244, 239, 230, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: var(--crimson); color: var(--ink); }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .backdrop {
+      position: fixed;
+      inset: -40px;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(22px) saturate(1.18) brightness(0.32) contrast(1.08);
+      transform: scale(1.08);
+    }
+    .backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 72% 40%, rgba(255, 51, 88, 0.18), transparent 55%),
+        radial-gradient(ellipse at 25% 75%, rgba(245, 166, 35, 0.16), transparent 58%),
+        linear-gradient(180deg, rgba(6, 8, 17, 0.52) 0%, rgba(6, 8, 17, 0.86) 100%);
+    }
+    .watermark {
+      position: fixed;
+      right: 1.5vw;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      writing-mode: vertical-rl;
+      font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+      font-size: clamp(56px, 8.8vw, 126px);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: rgba(244, 239, 230, 0.045);
+      pointer-events: none;
+      user-select: none;
+      line-height: 0.9;
+    }
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      background: rgba(10, 14, 26, 0.72);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.16s ease;
+    }
+    .back-link:hover {
+      border-color: var(--amber);
+      background: rgba(245, 166, 35, 0.14);
+      transform: translateY(-1px);
+    }
+    .reel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+    .reel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px rgba(255, 51, 88, 0.9);
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 52px;
+      margin: auto 0;
+    }
+
+    /* Interactive Sleeve + Sliding Vinyl */
+    .turntable {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .disc-slot {
+      position: absolute;
+      left: 38%;
+      top: 50%;
+      width: 64%;
+      aspect-ratio: 1;
+      transform: translate(6%, -50%);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+    .is-playing .disc-slot {
+      transform: translate(16%, -50%);
+    }
+    .turntable:hover .disc-slot {
+      transform: translate(20%, -50%);
+    }
+    .disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      background:
+        radial-gradient(circle at center, #060811 0 9%, #ff3358 9.5% 24%, #f5a623 24.5% 26.5%, #121319 27% 100%),
+        repeating-radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 4px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+      animation: spin 10s linear infinite;
+      animation-play-state: paused;
+    }
+    .is-playing .disc {
+      animation-play-state: running;
+    }
+    .disc::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 35deg, transparent 0 42deg, rgba(255, 255, 255, 0.14) 56deg, transparent 74deg, transparent 222deg, rgba(255, 255, 255, 0.1) 236deg, transparent 255deg);
+      pointer-events: none;
+    }
+    .disc-label-text {
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #fff6f0;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .sleeve {
+      position: relative;
+      z-index: 2;
+      width: 66%;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 239, 230, 0.28);
+      box-shadow: 16px 24px 54px rgba(0, 0, 0, 0.82);
+      background: #0d1020;
+    }
+    .sleeve img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sleeve::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 32%, transparent 72%, rgba(0, 0, 0, 0.28) 100%);
+      pointer-events: none;
+    }
+
+    /* Controls Panel */
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .jp-kicker {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      color: var(--amber);
+    }
+    .title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .artist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .artist {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .artist strong { color: var(--ink); font-weight: 700; }
+
+    .eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 22px;
+    }
+    .eq i {
+      display: block;
+      width: 3.5px;
+      height: 100%;
+      border-radius: 2px;
+      background: var(--amber);
+      transform-origin: bottom;
+      transform: scaleY(0.24);
+      animation: eq 1.05s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    .eq i:nth-child(2) { animation-delay: -0.35s; background: var(--crimson); }
+    .eq i:nth-child(3) { animation-delay: -0.7s; }
+    .eq i:nth-child(4) { animation-delay: -0.2s; background: var(--cyan); }
+    .eq i:nth-child(5) { animation-delay: -0.55s; background: var(--crimson); }
+    .is-playing .eq i { animation-play-state: running; }
+
+    .deck {
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: rgba(10, 14, 28, 0.78);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--amber) 0%, var(--amber) var(--pct, 0%), rgba(244, 239, 230, 0.16) var(--pct, 0%), rgba(244, 239, 230, 0.16) 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    .range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--crimson);
+      box-shadow: 0 0 10px rgba(255, 51, 88, 0.65);
+      cursor: pointer;
+    }
+    .range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--crimson);
+      cursor: pointer;
+    }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 160, 175, 0.55);
+      background: linear-gradient(135deg, var(--crimson) 0%, #c11635 100%);
+      color: #fff6f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 51, 88, 0.36);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .play-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .play-icon {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 10px solid #fff6f0;
+    }
+    .is-playing .play-icon {
+      width: 10px;
+      height: 12px;
+      border: 0;
+      border-left: 3px solid #fff6f0;
+      border-right: 3px solid #fff6f0;
+    }
+
+    .vol-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 132px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .loop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(245, 166, 35, 0.12);
+      border: 1px solid rgba(245, 166, 35, 0.42);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+    }
+
+    .status-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      min-height: 16px;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: rgba(244, 239, 230, 0.46);
+      border-top: 1px solid rgba(244, 239, 230, 0.09);
+      padding-top: 16px;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes eq {
+      0%, 100% { transform: scaleY(0.24); }
+      50% { transform: scaleY(1); }
+    }
+    @media (max-width: 820px) {
+      .shell { padding: 20px 18px 28px; }
+      .stage { grid-template-columns: 1fr; gap: 30px; }
+      .turntable { max-width: 340px; margin: 0 auto; }
+      .watermark { display: none; }
+      .footer { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <img src="assets/profile/hero_bg_tokyo.webp" alt="">
+  </div>
+  <div class="watermark" aria-hidden="true">真夜中のドア</div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="shell" id="app">
+    <header class="topbar">
+      <a class="back-link" href="https://janitorai.com/profiles/3d930ce1-81ac-47fb-846c-ed62026fea2e_profile-of-crazy-ito">← BACK TO @CRAZYITO</a>
+      <div class="reel-pill"><span class="reel-dot"></span><span>SIDE A · 45 RPM · 1979</span></div>
+    </header>
+
+    <section class="stage">
+      <div class="turntable" id="turntable" role="button" tabindex="0" aria-label="Toggle playback">
+        <div class="disc-slot">
+          <div class="disc">
+            <span class="disc-label-text">1979 · MIKI</span>
+          </div>
+        </div>
+        <div class="sleeve">
+          <img src="assets/profile/vinyl_stay_with_me.webp" alt="Stay With Me vinyl sleeve">
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="jp-kicker">真夜中のドア — MAYONAKA NO DOOR</div>
+        <h1 class="title">Stay With Me</h1>
+        <div class="artist-row">
+          <p class="artist"><strong>Miki Matsubara</strong> · 1979 Single</p>
+          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="deck">
+          <div class="progress-wrap">
+            <input id="seek" class="range" type="range" min="0" max="1000" value="0" aria-label="Seek position">
+            <div class="time-row">
+              <span id="cur">0:00</span>
+              <span id="dur">0:00</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="playBtn" class="play-btn" type="button">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span id="playLabel">PLAY · STAY WITH ME</span>
+            </button>
+            <div class="vol-box">
+              <span>VOL</span>
+              <input id="vol" class="range" type="range" min="0" max="1" step="0.01" value="0.72" style="--pct:72%" aria-label="Volume">
+            </div>
+            <span class="loop-badge">∞ LOOP</span>
+          </div>
+
+          <div class="status-note" id="status">Tap the vinyl or press play — looping continuously.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>@CRAZYITO // MIDNIGHT TOKYO CINEMA</span>
+      <span>Click disc anywhere to play / pause · Spacebar supported</span>
+    </footer>
+  </main>
+
+  <audio id="audio" src="assets/audio/stay_with_me.mp3" preload="auto" loop></audio>
+  <script>
+    const app = document.getElementById('app');
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const playLabel = document.getElementById('playLabel');
+    const turntable = document.getElementById('turntable');
+    const seek = document.getElementById('seek');
+    const vol = document.getElementById('vol');
+    const cur = document.getElementById('cur');
+    const dur = document.getElementById('dur');
+    const statusEl = document.getElementById('status');
+
+    let dragging = false;
+    audio.volume = parseFloat(vol.value);
+
+    function fmt(t) {
+      if (!isFinite(t) || t < 0) return '0:00';
+      const m = Math.floor(t / 60);
+      const s = Math.floor(t % 60);
+      return m + ':' + String(s).padStart(2, '0');
+    }
+
+    function syncUI(playing) {
+      app.classList.toggle('is-playing', playing);
+      playLabel.textContent = playing ? 'PAUSE' : 'PLAY · STAY WITH ME';
+      statusEl.textContent = playing
+        ? 'Now spinning — Miki Matsubara (1979).'
+        : 'Press play or click the vinyl to start playback.';
+    }
+
+    async function togglePlay() {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          syncUI(true);
+        } catch (err) {
+          syncUI(false);
+          statusEl.textContent = 'Browser blocked autoplay — press PLAY · STAY WITH ME.';
+        }
+      } else {
+        audio.pause();
+        syncUI(false);
+      }
+    }
+
+    playBtn.addEventListener('click', togglePlay);
+    turntable.addEventListener('click', togglePlay);
+    turntable.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        togglePlay();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') {
+        e.preventDefault();
+        togglePlay();
+      }
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      dur.textContent = fmt(audio.duration);
+    });
+    audio.addEventListener('timeupdate', () => {
+      if (dragging || !isFinite(audio.duration) || audio.duration === 0) return;
+      const pct = (audio.currentTime / audio.duration) * 100;
+      seek.value = Math.round(pct * 10);
+      seek.style.setProperty('--pct', pct.toFixed(2) + '%');
+      cur.textContent = fmt(audio.currentTime);
+    });
+    audio.addEventListener('play', () => syncUI(true));
+    audio.addEventListener('pause', () => syncUI(false));
+
+    seek.addEventListener('input', () => {
+      dragging = true;
+      const pct = parseFloat(seek.value) / 10;
+      seek.style.setProperty('--pct', pct.toFixed(2) + '%');
+      if (isFinite(audio.duration)) cur.textContent = fmt((pct / 100) * audio.duration);
+    });
+    seek.addEventListener('change', () => {
+      if (isFinite(audio.duration)) {
+        audio.currentTime = (parseFloat(seek.value) / 1000) * audio.duration;
+      }
+      dragging = false;
+    });
+
+    vol.addEventListener('input', () => {
+      audio.volume = parseFloat(vol.value);
+      vol.style.setProperty('--pct', Math.round(audio.volume * 100) + '%');
+    });
+
+    // Attempt autoplay gracefully; fallback to prominent Play button if blocked.
+    audio.play().then(() => syncUI(true)).catch(() => syncUI(false));
+  </script>
+</body>
+</html>
